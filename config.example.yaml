@@ -1,0 +1,18 @@
+# Copy to config.yaml and adjust. Telegram secrets are better kept in
+# TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID environment variables.
+interval_minutes: 30
+max_price: 1500
+database: watchtower.db
+export: watchtower.xlsx
+queries:
+  - name: "iPhone 13"
+    query: "iphone 13"
+    max_price: 1500
+  - name: "Rower miejski"
+    query: "rower miejski warszawa"
+telegram:
+  enabled: true
+request:
+  min_delay_seconds: 4
+  max_delay_seconds: 9
+  timeout_seconds: 20

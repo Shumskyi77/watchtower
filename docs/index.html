@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watchtower — marketplace listing monitor</title>
+<style>
+:root{--bg:#14181d;--panel:#1c222a;--ink:#e8e4da;--muted:#9aa3ad;--amber:#e0a33e;--green:#7fb069}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Arial,sans-serif}
+main{max-width:1040px;margin:auto;padding:56px 24px 72px}
+.kicker{font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(52px,9vw,104px);line-height:.92;margin:14px 0 18px}
+.lede{font-size:clamp(20px,3vw,28px);max-width:740px;color:#d6d1c4}
+.grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;margin-top:52px;border-top:1px solid #333c47;padding-top:28px}
+h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+li{margin:12px 0}.log{background:var(--panel);border:1px solid #333c47;padding:22px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.log p{margin:10px 0}.drop{color:var(--green)}.new{color:var(--amber)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;border-top:1px solid #333c47;padding-top:20px}
+.facts b{display:block;font-size:28px;font-family:Georgia,serif}a{color:var(--amber)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="kicker">Python · httpx · SQLite · Telegram alerts</p>
+<h1>Watchtower</h1>
+<p class="lede">A monitor for OLX.pl search results: it spots new listings and price drops, sends a Telegram alert, and keeps the full price history.</p>
+<div class="grid"><section><h2>What it does</h2><ul>
+<li>Detects new listings and price drops for your saved searches.</li>
+<li>Sends Telegram alerts with title, price and link.</li>
+<li>Stores complete price history in SQLite and exports to Excel.</li>
+<li>Queries, price cap and check interval live in a simple YAML config.</li>
+<li>Polls politely — sequential requests with randomized 4–9 second pauses, built for long-term unattended running.</li>
+</ul><p><a href="https://github.com/Shumskyi77/watchtower">Source code on GitHub</a></p></section>
+<aside class="log" aria-label="Example alert log">
+<p>watching: “city bike” · cap 2 500 zł</p>
+<p class="new">NEW&nbsp;&nbsp;City bike, like new — 2 300 zł</p>
+<p class="drop">DROP&nbsp;City bike — 2 450 → 2 150 zł</p>
+<p>history saved · 214 listings tracked</p>
+<p>export: watchtower.xlsx updated</p>
+</aside></div>
+<div class="facts"><span><b>3</b>tests passing</span><span><b>YAML</b>simple config</span><span><b>Excel</b>one-command export</span></div>
+</main></body></html>
